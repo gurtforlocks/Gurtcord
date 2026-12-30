@@ -39,6 +39,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       - name: Build
+        env:
+          KEYSTORE_FILE: ${{ github.workspace }}/signing/slimecord.jks
+          KEYSTORE_PASSWORD: slimecord123
+          KEY_ALIAS: slimecord
+          KEY_PASSWORD: slimecord123
         run: ./gradlew :android:assembleDebug :android:assembleRelease :android-patches:bundle
 
       - name: Publish release (kept forever, one per build)
