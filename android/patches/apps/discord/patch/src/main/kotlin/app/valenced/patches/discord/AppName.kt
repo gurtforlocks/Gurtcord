@@ -13,7 +13,7 @@ val changeAppName = patch(DiscordPatchStrings.changeAppName) {
         "appName",
         title = DiscordPatchStrings.appNameOptionTitle,
         description = DiscordPatchStrings.appNameOptionDescription,
-        default = "Valenced",
+        default = "Slimecord",
     )
 
     execute {

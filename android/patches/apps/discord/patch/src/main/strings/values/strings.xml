@@ -13,7 +13,7 @@
     <string name="package_name_option_description">The package name to install Discord under.</string>
 
     <string name="valenced_icon">Valenced icon</string>
-    <string name="valenced_icon_description">Puts Discord\'s launcher icon on Valenced\'s cyan.</string>
+    <string name="valenced_icon_description">Puts Discord\'s white launcher icon on black.</string>
 
     <string name="valenced">Valenced</string>
     <string name="valenced_description">Loads Valenced and its plugins into Discord.</string>

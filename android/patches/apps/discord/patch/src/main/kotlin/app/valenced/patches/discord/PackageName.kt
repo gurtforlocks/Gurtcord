@@ -24,7 +24,7 @@ val changePackageName = patch(DiscordPatchStrings.changePackageName) {
         "packageName",
         title = DiscordPatchStrings.packageNameOptionTitle,
         description = DiscordPatchStrings.packageNameOptionDescription,
-        default = "app.valenced",
+        default = "app.slimecord",
     )
 
     // After every other patch, so they read and edit the app under its original package name.
