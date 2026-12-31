@@ -11,8 +11,16 @@ val highRefreshRate by tweak {
         val app = ctx as? Application ?: ctx.applicationContext as Application
 
         app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
-            // Reapplied on every resume, so it survives activity recreation.
+            // Discord may change the window's settings after startup, so ask again a few times.
             override fun onActivityResumed(activity: Activity) {
+                val decor = activity.window.decorView
+                for (delay in longArrayOf(0, 1_000, 3_000, 8_000)) {
+                    decor.postDelayed({ request(activity) }, delay)
+                }
+            }
+
+            private fun request(activity: Activity) {
+                if (activity.isDestroyed) return
                 try {
                     @Suppress("DEPRECATION")
                     val display = activity.windowManager.defaultDisplay
@@ -26,9 +34,12 @@ val highRefreshRate by tweak {
 
                     val window = activity.window
                     val params = window.attributes
-                    if (params.preferredDisplayModeId == best.modeId) return
+                    if (params.preferredDisplayModeId == best.modeId &&
+                        params.preferredRefreshRate == best.refreshRate
+                    ) return
 
                     params.preferredDisplayModeId = best.modeId
+                    params.preferredRefreshRate = best.refreshRate
                     window.attributes = params
                     log.i("Requested ${best.refreshRate} Hz")
                 } catch (e: Throwable) {
