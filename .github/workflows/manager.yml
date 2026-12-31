@@ -23,7 +23,7 @@ jobs:
       - name: Point the manager at this repo
         run: |
           # Where it downloads the module + patches from
-          sed -i 's|"\\"Valenced/valenced\\""|"\\"gurtforlocks/Gurtcord\\""|' app/build.gradle.kts
+          sed -i 's#Valenced/valenced\([^-]\)#gurtforlocks/Gurtcord\1#' app/build.gradle.kts
           grep -n 'REPO' app/build.gradle.kts
           grep -q 'gurtforlocks/Gurtcord' app/build.gradle.kts
           # Own app ID so it installs next to the official manager
