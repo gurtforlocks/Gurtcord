@@ -26,15 +26,14 @@ jobs:
           cache: true
           cache-hash: ${{ hashFiles('bundle/deno.lock') }}
 
-      - name: Install Reseam CLI and signing key
+      - name: Install Reseam CLI
         run: |
           mkdir -p "$RUNNER_TEMP/reseam"
           version=$(sed -n 's/.*id("app.reseam.workspace") version "\(.*\)".*/\1/p' android/patches/settings.gradle.kts)
           curl -fsSL -o "$RUNNER_TEMP/reseam/reseam" "https://cdn.reseam.app/engine/v$version/reseam-linux-x64"
           chmod +x "$RUNNER_TEMP/reseam/reseam"
-          "$RUNNER_TEMP/reseam/reseam" bundle keygen --out "$RUNNER_TEMP/reseam/bundle-signing.key"
           echo "RESEAM_BIN=$RUNNER_TEMP/reseam/reseam" >> "$GITHUB_ENV"
-          echo "RESEAM_BUNDLE_KEY=$RUNNER_TEMP/reseam/bundle-signing.key" >> "$GITHUB_ENV"
+          echo "RESEAM_BUNDLE_KEY=${{ github.workspace }}/signing/bundle-signing.key" >> "$GITHUB_ENV"
 
       - uses: gradle/actions/setup-gradle@v6
 

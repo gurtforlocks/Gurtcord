@@ -26,13 +26,16 @@ jobs:
           sed -i 's#Valenced/valenced\([^-]\)#gurtforlocks/Gurtcord\1#' app/build.gradle.kts
           grep -n 'REPO' app/build.gradle.kts
           grep -q 'gurtforlocks/Gurtcord' app/build.gradle.kts
+          # Trust this repo's permanent patch-signing key
+          sed -i -E 's/^patchesPublicKey *=.*/patchesPublicKey = a7f9e01a7b40dfbe2232a97e318778caea342772b07f73a4bcdbaf8b956705b1/' gradle.properties
+          grep -q a7f9e01a7b40dfbe gradle.properties
           # Own app ID so it installs next to the official manager
           sed -i -E 's/(applicationId *= *)"[^"]+"/\1"dev.slimecord.manager"/' app/build.gradle.kts
           grep -q 'dev.slimecord.manager' app/build.gradle.kts
           # Never offer the official manager's updates
           sed -i 's|"Valenced/valenced-manager"|"gurtforlocks/does-not-exist"|' app/src/main/java/app/valenced/manager/ui/viewmodel/home/HomeViewModel.kt
           # Display name
-          grep -rl "Valenced" app/src/main/res/values/strings.xml | xargs -r sed -i 's/Valenced/Slimecord/g'
+          grep -rlE 'Valenced' app/src/main/res/values | xargs -r sed -i 's/Valenced/Slimecord/g'
 
       - name: Build
         env:
