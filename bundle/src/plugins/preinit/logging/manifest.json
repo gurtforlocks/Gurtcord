@@ -1,9 +1,9 @@
 {
   "id": "valenced.logging",
   "name": "Logging",
-  "description": "Logs assisting Valenced developers.",
+  "description": "Logs assisting Slimecord developers.",
   "author": {
-    "name": "Valenced",
+    "name": "Slimecord",
     "links": [{ "url": "https://discord.com/invite/dtBTQHYSx4", "title": "Support Server" }]
   },
   "icon": "PaperIcon",

@@ -8,7 +8,7 @@ private val manifest = PluginManifest(
     id = "valenced.example",
     name = "Example Plugin",
     description = "Example plugin.",
-    author = "Valenced",
+    author = "Slimecord",
     version = API_VERSION,
 )
 

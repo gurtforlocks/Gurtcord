@@ -1,9 +1,9 @@
 {
   "id": "valenced.api.hidden",
   "name": "Developer Mode",
-  "description": "Exposes internal Valenced APIs for debugging.",
+  "description": "Exposes internal Slimecord APIs for debugging.",
   "author": {
-    "name": "Valenced",
+    "name": "Slimecord",
     "links": [{ "url": "https://discord.com/invite/dtBTQHYSx4", "title": "Support Server" }]
   },
   "icon": "WrenchIcon",

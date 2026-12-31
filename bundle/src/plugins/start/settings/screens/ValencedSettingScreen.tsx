@@ -12,20 +12,16 @@ export default function ValencedSettingScreen() {
     return (
         <ScrollView style={{ flex: 1 }}>
             <Stack spacing={0}>
-                <View style={{ padding: 16, paddingBottom: 0 }}>
-                    <DonateCard />
-                </View>
                 <View>
                     <SettingListRenderer.SettingsList
                         node={{
                             type: 'list',
                             sections: [
                                 {
-                                    label: 'Valenced',
+                                    label: 'Slimecord',
                                     settings: [
                                         Setting.ValencedVersion,
                                         Setting.LoaderVersion,
-                                        Setting.ValencedDiscord,
                                         Setting.ValencedSourceRepository,
                                         Setting.ValencedLicense,
                                     ],

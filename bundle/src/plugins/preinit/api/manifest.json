@@ -1,9 +1,9 @@
 {
   "id": "valenced.api",
   "name": "Plugin API",
-  "description": "Provides the Valenced plugin API.",
+  "description": "Provides the Slimecord plugin API.",
   "author": {
-    "name": "Valenced",
+    "name": "Slimecord",
     "links": [{ "url": "https://discord.com/invite/dtBTQHYSx4", "title": "Support Server" }]
   },
   "icon": "PollsIcon",

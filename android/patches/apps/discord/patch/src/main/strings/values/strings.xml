@@ -16,7 +16,7 @@
     <string name="valenced_icon_description">Puts Discord\'s white launcher icon on black.</string>
 
     <string name="valenced">Valenced</string>
-    <string name="valenced_description">Loads Valenced and its plugins into Discord.</string>
-    <string name="module_option_title">Valenced Xposed module</string>
-    <string name="module_option_description">The Valenced Xposed module APK to load.</string>
+    <string name="valenced_description">Loads Slimecord and its plugins into Discord.</string>
+    <string name="module_option_title">Slimecord Xposed module</string>
+    <string name="module_option_description">The Slimecord Xposed module APK to load.</string>
 </resources>

@@ -1,9 +1,9 @@
 {
   "id": "valenced.settings",
   "name": "Settings",
-  "description": "Settings UI for Valenced.",
+  "description": "Settings UI for Slimecord.",
   "author": {
-    "name": "Valenced",
+    "name": "Slimecord",
     "links": [{ "url": "https://discord.com/invite/dtBTQHYSx4", "title": "Support Server" }]
   },
   "icon": "SettingsIcon",

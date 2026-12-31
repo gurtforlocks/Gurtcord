@@ -54,7 +54,7 @@ fun stagePluginZip(paths: PluginPaths, tmpName: String, writeZip: (BufferedSink)
         val manifestEntry = "/$MANIFEST_FILE".toPath()
         if (zip.metadataOrNull(manifestEntry)?.isRegularFile != true) throw PluginSystemError(
             PluginErrorCodes.INSTALL_INVALID_ZIP,
-            "Not a Valenced plugin ZIP: missing $MANIFEST_FILE",
+            "Not a Slimecord plugin ZIP: missing $MANIFEST_FILE",
         )
 
         val manifest = try {
