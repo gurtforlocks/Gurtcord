@@ -1,0 +1,50 @@
+name: Build Slimecord Manager
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  manager:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: Valenced/valenced-manager
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Point the manager at this repo
+        run: |
+          # Where it downloads the module + patches from
+          sed -i 's|"\\"Valenced/valenced\\""|"\\"gurtforlocks/Gurtcord\\""|' app/build.gradle.kts
+          grep -n 'REPO' app/build.gradle.kts
+          grep -q 'gurtforlocks/Gurtcord' app/build.gradle.kts
+          # Own app ID so it installs next to the official manager
+          sed -i -E 's/(applicationId *= *)"[^"]+"/\1"dev.slimecord.manager"/' app/build.gradle.kts
+          grep -q 'dev.slimecord.manager' app/build.gradle.kts
+          # Never offer the official manager's updates
+          sed -i 's|"Valenced/valenced-manager"|"gurtforlocks/does-not-exist"|' app/src/main/java/app/valenced/manager/ui/viewmodel/home/HomeViewModel.kt
+          # Display name
+          grep -rl "Valenced" app/src/main/res/values/strings.xml | xargs -r sed -i 's/Valenced/Slimecord/g'
+
+      - name: Build
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+
+      - name: Publish (pre-release, so it never counts as the latest module release)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/*.apk slimecord-manager.apk
+          gh release create "manager-${{ github.run_number }}" --repo "${{ github.repository }}" \
+            --prerelease --title "Slimecord Manager ${{ github.run_number }}" \
+            --notes "Install this, open it, and patch Discord." slimecord-manager.apk

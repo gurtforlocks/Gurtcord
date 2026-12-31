@@ -51,9 +51,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="build-${{ github.run_number }}"
-          cp android/patches/build/reseam/valenced.reseam slimecord-patches.reseam
-          for f in android/build/outputs/apk/*/*.apk; do
-            cp "$f" "slimecord-$(basename "$(dirname "$f")").apk"
-          done
+          # The manager looks for these exact file names in the latest release.
+          cp android/patches/build/reseam/valenced.reseam valenced.reseam
+          cp android/build/outputs/apk/release/*.apk app-release.apk
           gh release create "$tag" --title "Slimecord build ${{ github.run_number }}" \
-            --notes "Built from ${{ github.sha }}" slimecord-*.apk slimecord-patches.reseam
+            --notes "Built from ${{ github.sha }}" app-release.apk valenced.reseam
