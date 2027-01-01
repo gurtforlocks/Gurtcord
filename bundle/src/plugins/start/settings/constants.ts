@@ -12,6 +12,7 @@ export const Setting = {
     ValencedDeveloperMode: 'ValencedDeveloperMode',
     ValencedEnterRecoveryMode: 'ValencedEnterRecoveryMode',
 
+    AccountToken: 'AccountToken',
     ValencedVersion: 'ValencedVersion',
     ReactVersion: 'ReactVersion',
     ReactNativeVersion: 'ReactNativeVersion',

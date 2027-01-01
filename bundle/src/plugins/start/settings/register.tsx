@@ -3,6 +3,7 @@ import {
     registerSettingsSection,
 } from '@valenced/discord/modules/settings'
 import { Setting } from './constants'
+import AccountTokenSetting from './definitions/AccountTokenSetting'
 import HermesVersionSetting from './definitions/HermesVersionSetting'
 import LoaderVersionSetting from './definitions/LoaderVersionSetting'
 import ReactNativeVersionSetting from './definitions/ReactNativeVersionSetting'
@@ -20,6 +21,7 @@ registerSettingsItems({
     [Setting.ValencedLicense]: ValencedLicenseSetting,
     [Setting.Reload]: ReloadSetting,
     [Setting.ValencedDeveloperMode]: ValencedDeveloperModeSetting,
+    [Setting.AccountToken]: AccountTokenSetting,
     [Setting.ValencedVersion]: ValencedVersionSetting,
     [Setting.ReactVersion]: ReactVersionSetting,
     [Setting.ReactNativeVersion]: ReactNativeVersionSetting,

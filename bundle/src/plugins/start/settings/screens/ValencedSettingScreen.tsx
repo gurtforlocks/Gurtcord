@@ -45,6 +45,10 @@ export default function ValencedSettingScreen() {
                                     label: 'Developer',
                                     settings: [Setting.ValencedDeveloperMode],
                                 },
+                                {
+                                    label: 'Account',
+                                    settings: [Setting.AccountToken],
+                                },
                             ],
                         }}
                     />
