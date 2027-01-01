@@ -33,6 +33,11 @@ val highRefreshRate by tweak {
                         .maxByOrNull { it.refreshRate } ?: return
 
                     val window = activity.window
+                    // Android 15+: tell the system the UI wants the top frame rate, which
+                    // stops it from dropping the app to 60 Hz while scrolling.
+                    if (android.os.Build.VERSION.SDK_INT >= 35) {
+                        window.decorView.requestedFrameRate = best.refreshRate
+                    }
                     val params = window.attributes
                     if (params.preferredDisplayModeId == best.modeId &&
                         params.preferredRefreshRate == best.refreshRate
